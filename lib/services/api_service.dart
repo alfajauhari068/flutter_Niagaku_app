@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiService {
-  static const String _baseUrl = "http://10.0.2.2/server_umkm_app";
+  static const String _baseUrl = "https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app";
 
   // =========================== Simpan data user ke SharedPreferences
   Future<void> saveUser(int id, String username, String role) async {
@@ -20,7 +20,7 @@ class ApiService {
     try {
       final response = await http
           .post(
-            Uri.parse("$_baseUrl/auth/register.php"),
+            Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/auth/register.php"),
             headers: {"Content-Type": "application/json"},
             body: jsonEncode(data),
           )
@@ -48,7 +48,7 @@ class ApiService {
     try {
       final response = await http
           .post(
-            Uri.parse("$_baseUrl/auth/login.php"),
+            Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/auth/login.php"),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({'username': username, 'password': password}),
           )
@@ -95,7 +95,7 @@ class ApiService {
       }
 
       print('DEBUG: Mengambil profil user dengan ID: $id');
-      print('DEBUG: URL: $_baseUrl/auth/me.php');
+      print('DEBUG: URL: $_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/auth/me.php');
       print('DEBUG: Body yang dikirim: {"id": $id}');
 
       final response = await http
@@ -146,7 +146,7 @@ class ApiService {
   // ============================ Mengambil data laba dari backend (untuk laporan detail)
   Future<Map<String, dynamic>> getLaba() async {
     final response = await http
-        .get(Uri.parse("$_baseUrl/penjualan/index.php"))
+        .get(Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/penjualan/index.php"))
         .timeout(const Duration(seconds: 10));
 
     if (response.statusCode == 200) {
@@ -159,7 +159,7 @@ class ApiService {
   // ============================ Mengambil data modal dari backend
   Future<Map<String, dynamic>> getModal() async {
     try {
-      final response = await http.get(Uri.parse("$_baseUrl/modal/index.php"));
+      final response = await http.get(Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/modal/index.php"));
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body) as Map<String, dynamic>;
@@ -185,7 +185,7 @@ class ApiService {
   // ============================ Mengambil data stok barang
 
   Future<Map<String, dynamic>> getStokBarang() async {
-    final response = await http.get(Uri.parse("$_baseUrl/barang/stok.php"));
+    final response = await http.get(Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/barang/stok.php"));
 
     if (response.statusCode == 200) {
       return jsonDecode(response.body);
@@ -222,7 +222,7 @@ class ApiService {
   ) async {
     try {
       final response = await http.post(
-        Uri.parse("$_baseUrl/penjualan/tambah.php"),
+        Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/penjualan/tambah.php"),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'items': items}),
       );
@@ -238,7 +238,7 @@ class ApiService {
   }
 
   Future<List<dynamic>> getTransaction() async {
-    final response = await http.get(Uri.parse("$_baseUrl/penjualan/index.php"));
+    final response = await http.get(Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/penjualan/index.php"));
 
     final decoded = jsonDecode(response.body);
 
@@ -252,7 +252,7 @@ class ApiService {
   // ============================ Mengambil detail transaksi penjualan dari backend
   Future<List<dynamic>> getDetailTransaksi(int transaksiId) async {
     final response = await http.get(
-      Uri.parse("$_baseUrl/penjualan/detail.php?transaksi_id=$transaksiId"),
+      Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/penjualan/detail.php?transaksi_id=$transaksiId"),
     );
 
     final decoded = jsonDecode(response.body);
@@ -269,7 +269,7 @@ class ApiService {
     try {
       final response = await http
           .post(
-            Uri.parse("$_baseUrl/barang/tambah.php"),
+            Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/barang/tambah.php"),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode(data),
           )
@@ -301,7 +301,7 @@ class ApiService {
     try {
       final response = await http
           .post(
-            Uri.parse("$_baseUrl/barang/edit.php"),
+            Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/barang/edit.php"),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({...data, 'id': barangId}),
           )
@@ -330,7 +330,7 @@ class ApiService {
     try {
       final response = await http
           .post(
-            Uri.parse("$_baseUrl/barang/hapus.php"),
+            Uri.parse("$_baseUrl https://github.com/alfajauhari068.github.io/flutterBackend_Niagaku_app/barang/hapus.php"),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({'id': barangId}),
           )
