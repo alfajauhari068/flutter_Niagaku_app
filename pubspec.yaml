@@ -1,0 +1,36 @@
+# @format
+
+name: management_umkm_app
+description: "A new Flutter project."
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.6.0
+  shared_preferences: ^2.2.0
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/bg-grid.jpg
+    - assets/images/bg-grid2.jpg
+    - assets/images/carousel-1.jpg
+    - assets/images/carousel-2.jpg
+    - assets/images/carousel-3.jpg
+    - assets/images/bg-laba.jpg
+    - assets/images/bg-laba2.jpg
+    - assets/images/bg-penjualan.jpg
+    - assets/images/bg-profile.jpg
+    - assets/images/bg-stok.jpg
